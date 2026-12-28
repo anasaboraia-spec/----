@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c5c" />
-  <title>دليل الكمبوند الشامل</title>
+  <title>دليل مدينة الفردوس</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --primary: #0f4c5c;
+      --primary-dark: #093540;
       --accent: #e36414;
       --bg: #f3f6f7;
       --card: #ffffff;
@@ -17,34 +18,60 @@
       --border: #e1e8eb;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 88px; }
     header {
-      background: var(--primary); color: #fff; padding: 16px;
-      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.12);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 18px 16px;
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 3px 12px rgba(0,0,0,.14);
     }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    header p { margin: 4px 0 0; font-size: .82rem; opacity: .88; }
-    .container { max-width: 820px; margin: auto; padding: 14px; }
-    .search-box input {
-      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      font-size: .95rem; background: #fff; outline: none;
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 4px 0 0; font-size: .84rem; opacity: .92; }
+    .container { max-width: 860px; margin: auto; padding: 14px; }
+    .welcome-card {
+      background: linear-gradient(120deg, #ffffff, #e9f3f5);
+      border: 1px solid #c9dfe4; border-right: 5px solid var(--primary);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,76,92,.06);
     }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
-    .chip {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 8px 14px; border-radius: 999px; white-space: nowrap; cursor: pointer; font-size: .86rem;
-    }
-    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .welcome-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--primary); }
+    .welcome-card p { margin: 0; font-size: .88rem; color: var(--text); line-height: 1.5; }
     .alert-box {
       background: #fff8eb; border: 1px solid #f5d08a; border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 12px; font-size: .9rem;
+      padding: 11px 14px; margin-bottom: 12px; font-size: .88rem;
     }
+    .search-box input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      font-size: .95rem; background: #fff; outline: none; margin-bottom: 12px;
+    }
+    .section-title { margin: 8px 0 10px; font-size: .98rem; color: var(--primary); font-weight: 700; }
+    .icons-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .icons-grid { grid-template-columns: repeat(6, 1fr); } }
+    .service-tile {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 12px 8px; text-align: center; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .service-tile .icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; background: #edf5f7;
+    }
+    .service-tile .label { font-size: .8rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .service-tile.active {
+      border-color: var(--primary); background: #e8f3f5;
+      box-shadow: 0 4px 12px rgba(15,76,92,.14); transform: translateY(-1px);
+    }
+    .service-tile.active .icon { background: var(--primary); color: #fff; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.04);
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .badge { font-size: .75rem; background: #e8f1f3; color: var(--primary); padding: 4px 9px; border-radius: 8px; font-weight: 600; }
+    .badge { font-size: .76rem; background: #e8f1f3; color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
     .menu-box {
       background: #f8fafb; border-radius: 10px; padding: 10px; margin-top: 10px;
       font-size: .86rem; white-space: pre-line; border: 1px dashed #d3dfe4;
@@ -67,7 +94,7 @@
       border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 30;
     }
     .nav button {
-      background: none; border: none; color: var(--muted); font-size: .78rem;
+      background: none; border: none; color: var(--muted); font-size: .8rem;
       display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
     }
     .nav button.active { color: var(--primary); font-weight: 700; }
@@ -76,22 +103,34 @@
 </head>
 <body>
   <header>
-    <h1>🏘️ دليل الكمبوند الشامل</h1>
+    <h1>🏘️ دليل مدينة الفردوس</h1>
     <p>خدمات • مطاعم ومنيوهات • موان • جروبات واتساب وتوصيل</p>
   </header>
 
   <main class="container">
     <section id="tab-directory">
+      <div class="welcome-card">
+        <h2>أهلاً وسهلاً بسكان مدينة الفردوس 🌟</h2>
+        <p>كل خدمات المدينة في مكان واحد: صيدليات، بقالة، موان وصيانة، مطاعم بالمنيوهات، وتوصيل سريع — اختار الأيقونة المناسبة للوصول فوراً.</p>
+      </div>
+
       <div id="alerts-area"></div>
+
       <div class="search-box">
         <input id="searchInput" type="search" placeholder="ابحث عن صيدلية، مطعم، سباك، موان، أو جروب..." oninput="render()" />
       </div>
-      <div class="chips" id="categoryChips"></div>
+
+      <div class="section-title">الخدمات السريعة</div>
+      <div class="icons-grid" id="serviceIconsGrid"></div>
+
       <div id="itemsList"></div>
     </section>
 
     <section id="tab-groups" class="hidden">
-      <h3>💬 جروبات الواتساب والتوصيل</h3>
+      <div class="welcome-card">
+        <h2>💬 جروبات الواتساب والتوصيل — مدينة الفردوس</h2>
+        <p>انضم للجروبات الخدمية وجروبات الطيارين والتوصيل مباشرة.</p>
+      </div>
       <div id="groupsList"></div>
     </section>
 
@@ -137,21 +176,29 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'compound_guide_data_v1';
-    const CATEGORIES = ['الكل', 'صيدليات', 'بقالة وسوبر ماركت', 'موان وصيانة', 'مطاعم', 'توصيل ودليفري'];
+    const STORAGE_KEY = 'ferdous_guide_data_v2';
+    const SERVICE_TILES = [
+      { key: 'الكل', label: 'الكل', icon: '✨' },
+      { key: 'صيدليات', label: 'صيدليات', icon: '💊' },
+      { key: 'بقالة وسوبر ماركت', label: 'بقالة وماركت', icon: '🛒' },
+      { key: 'موان وصيانة', label: 'موان وصيانة', icon: '🛠️' },
+      { key: 'مطاعم', label: 'مطاعم ومنيوهات', icon: '🍽️' },
+      { key: 'توصيل ودليفري', label: 'توصيل ودليفري', icon: '🛵' }
+    ];
     let activeCategory = 'الكل';
 
     const DEFAULT_DATA = {
       alerts: [
-        { id: 'a1', title: 'تنبيه مهم للسكان', text: 'لضمان وصول أحدث الأسعار والمنيوهات، راجع قسم الجروبات أو التحديثات.' }
+        { id: 'a1', title: 'تنبيه لسكان مدينة الفردوس', text: 'لضمان وصول أحدث الأسعار والمنيوهات، راجع قسم الجروبات أو التحديثات.' }
       ],
       items: [
-        { id: 1, type: 'service', category: 'صيدليات', name: 'صيدلية النور (24 ساعة)', phone: '01000000001', menu: 'توصيل سريع داخل الكمبوند • استشارات صيدلانية', link: '' },
-        { id: 2, type: 'service', category: 'مطاعم', name: 'مشويات وبيتزا الكمبوند', phone: '01000000002', menu: 'بيتزا مارجريتا 160ج • كريب شاورما 110ج • وجبة كفتة 240ج', link: '' },
-        { id: 3, type: 'service', category: 'موان وصيانة', name: 'موان وأدوات صحية - أبو يوسف', phone: '01000000003', menu: 'سباكة، كهرباء، محابس، فلاتر، تشطيب سريع', link: '' },
-        { id: 4, type: 'service', category: 'بقالة وسوبر ماركت', name: 'ماركت البركة', phone: '01000000004', menu: 'ألبان، مخبوزات صباحية، خضار، توصيل مجاني فوق 200ج', link: '' },
-        { id: 5, type: 'group', category: 'توصيل ودليفري', name: 'جروب دليفري وطياري الكمبوند', phone: '', menu: 'تنسيق طلبات السوبر ماركت والصيدليات والمطاعم', link: 'https://chat.whatsapp.com/' },
-        { id: 6, type: 'group', category: 'جروبات خدمية', name: 'جروب خدمات وصيانة السكان', phone: '', menu: 'أعطال المياه والكهرباء والأمن وتوصيات الفنيين', link: 'https://chat.whatsapp.com/' }
+        { id: 1, type: 'service', category: 'صيدليات', name: 'صيدلية ادم وحمزة', phone: '01001316485', menu: 'توصيل سريع داخل مدينة الفردوس • استشارات صيدلانية', link: '' },
+        { id: 2, type: 'service', category: 'صيدليات', name: 'صيدلية النور (24 ساعة)', phone: '01000000001', menu: 'توصيل سريع داخل المدينة • استشارات صيدلانية', link: '' },
+        { id: 3, type: 'service', category: 'مطاعم', name: 'مشويات وبيتزا الفردوس', phone: '01000000002', menu: 'بيتزا مارجريتا 160ج • كريب شاورما 110ج • وجبة كفتة 240ج', link: '' },
+        { id: 4, type: 'service', category: 'موان وصيانة', name: 'موان وأدوات صحية - أبو يوسف', phone: '01000000003', menu: 'سباكة، كهرباء، محابس، فلاتر، تشطيب سريع', link: '' },
+        { id: 5, type: 'service', category: 'بقالة وسوبر ماركت', name: 'ماركت البركة', phone: '01000000004', menu: 'ألبان، مخبوزات صباحية، خضار، توصيل مجاني فوق 200ج', link: '' },
+        { id: 6, type: 'group', category: 'توصيل ودليفري', name: 'جروب دليفري وطياري مدينة الفردوس', phone: '', menu: 'تنسيق طلبات السوبر ماركت والصيدليات والمطاعم', link: 'https://chat.whatsapp.com/' },
+        { id: 7, type: 'group', category: 'جروبات خدمية', name: 'جروب خدمات وصيانة سكان الفردوس', phone: '', menu: 'أعطال المياه والكهرباء والأمن وتوصيات الفنيين', link: 'https://chat.whatsapp.com/' }
       ]
     };
 
@@ -178,11 +225,14 @@
       render();
     }
 
-    function renderChips() {
-      const box = document.getElementById('categoryChips');
-      box.innerHTML = CATEGORIES.map(cat =>
-        `<button class="chip ${activeCategory === cat ? 'active' : ''}" onclick="setCat('${cat}')">${cat}</button>`
-      ).join('');
+    function renderServiceIcons() {
+      const box = document.getElementById('serviceIconsGrid');
+      box.innerHTML = SERVICE_TILES.map(t => `
+        <button type="button" class="service-tile ${activeCategory === t.key ? 'active' : ''}" onclick="setCat('${t.key}')">
+          <span class="icon">${t.icon}</span>
+          <span class="label">${t.label}</span>
+        </button>
+      `).join('');
     }
 
     function setCat(cat) {
@@ -191,7 +241,7 @@
     }
 
     function render() {
-      renderChips();
+      renderServiceIcons();
       const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
 
       document.getElementById('alerts-area').innerHTML = (state.alerts || []).map(a =>
@@ -260,7 +310,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'compound-guide-data.json';
+      a.download = 'ferdous-guide-data.json';
       a.click();
       URL.revokeObjectURL(url);
     }

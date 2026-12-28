@@ -1,4 +1,4 @@
-const CACHE_NAME = 'compound-guide-v1';
+const CACHE_NAME = 'ferdous-guide-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
