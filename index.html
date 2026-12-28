@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c5c" />
+  <title>دليل الكمبوند الشامل</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --accent: #e36414;
+      --bg: #f3f6f7;
+      --card: #ffffff;
+      --text: #1b262c;
+      --muted: #5c6f78;
+      --border: #e1e8eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header {
+      background: var(--primary); color: #fff; padding: 16px;
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 4px 0 0; font-size: .82rem; opacity: .88; }
+    .container { max-width: 820px; margin: auto; padding: 14px; }
+    .search-box input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      font-size: .95rem; background: #fff; outline: none;
+    }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 999px; white-space: nowrap; cursor: pointer; font-size: .86rem;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .alert-box {
+      background: #fff8eb; border: 1px solid #f5d08a; border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 12px; font-size: .9rem;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badge { font-size: .75rem; background: #e8f1f3; color: var(--primary); padding: 4px 9px; border-radius: 8px; font-weight: 600; }
+    .menu-box {
+      background: #f8fafb; border-radius: 10px; padding: 10px; margin-top: 10px;
+      font-size: .86rem; white-space: pre-line; border: 1px dashed #d3dfe4;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      text-decoration: none; border: none; border-radius: 10px; padding: 9px 12px;
+      font-size: .85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-wa { background: #1ea952; color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-light { background: #eef3f5; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      margin-bottom: 10px; font-size: .9rem; background: #fff;
+    }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 30;
+    }
+    .nav button {
+      background: none; border: none; color: var(--muted); font-size: .78rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav button.active { color: var(--primary); font-weight: 700; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏘️ دليل الكمبوند الشامل</h1>
+    <p>خدمات • مطاعم ومنيوهات • موان • جروبات واتساب وتوصيل</p>
+  </header>
+
+  <main class="container">
+    <section id="tab-directory">
+      <div id="alerts-area"></div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن صيدلية، مطعم، سباك، موان، أو جروب..." oninput="render()" />
+      </div>
+      <div class="chips" id="categoryChips"></div>
+      <div id="itemsList"></div>
+    </section>
+
+    <section id="tab-groups" class="hidden">
+      <h3>💬 جروبات الواتساب والتوصيل</h3>
+      <div id="groupsList"></div>
+    </section>
+
+    <section id="tab-admin" class="hidden">
+      <div class="card">
+        <h3>➕ إضافة خدمة أو مطعم أو جروب</h3>
+        <select id="fType">
+          <option value="service">خدمة / محل</option>
+          <option value="group">جروب واتساب / توصيل</option>
+          <option value="alert">تنبيه / إعلان عاجل</option>
+        </select>
+        <input id="fName" placeholder="الاسم (مثال: صيدلية الشفاء / بيتزا روما)" />
+        <select id="fCategory">
+          <option value="صيدليات">صيدليات</option>
+          <option value="بقالة وسوبر ماركت">بقالة وسوبر ماركت</option>
+          <option value="موان وصيانة">موان وصيانة</option>
+          <option value="مطاعم">مطاعم</option>
+          <option value="توصيل ودليفري">توصيل ودليفري</option>
+          <option value="جروبات خدمية">جروبات خدمية</option>
+        </select>
+        <input id="fPhone" placeholder="رقم الهاتف (مثال: 010xxxxxxxx)" />
+        <input id="fLink" placeholder="رابط واتساب / منيو (اختياري)" />
+        <textarea id="fMenu" rows="3" placeholder="المنيو أو التفاصيل أو نص التنبيه..."></textarea>
+        <button class="btn btn-accent" onclick="addItem()">حفظ في الدليل</button>
+      </div>
+
+      <div class="card">
+        <h3>📦 نسخ احتياطي ومشاركة التحديثات (JSON)</h3>
+        <div class="actions">
+          <button class="btn btn-call" onclick="exportJSON()">تصدير JSON</button>
+          <button class="btn btn-light" onclick="document.getElementById('importFile').click()">استيراد JSON</button>
+          <button class="btn btn-light" onclick="resetDemo()">استعادة الافتراضي</button>
+          <input id="importFile" type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-tab="directory" onclick="switchTab('directory', this)">🏠 الدليل</button>
+    <button data-tab="groups" onclick="switchTab('groups', this)">💬 الجروبات</button>
+    <button data-tab="admin" onclick="switchTab('admin', this)">⚙️ الإدارة</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'compound_guide_data_v1';
+    const CATEGORIES = ['الكل', 'صيدليات', 'بقالة وسوبر ماركت', 'موان وصيانة', 'مطاعم', 'توصيل ودليفري'];
+    let activeCategory = 'الكل';
+
+    const DEFAULT_DATA = {
+      alerts: [
+        { id: 'a1', title: 'تنبيه مهم للسكان', text: 'لضمان وصول أحدث الأسعار والمنيوهات، راجع قسم الجروبات أو التحديثات.' }
+      ],
+      items: [
+        { id: 1, type: 'service', category: 'صيدليات', name: 'صيدلية النور (24 ساعة)', phone: '01000000001', menu: 'توصيل سريع داخل الكمبوند • استشارات صيدلانية', link: '' },
+        { id: 2, type: 'service', category: 'مطاعم', name: 'مشويات وبيتزا الكمبوند', phone: '01000000002', menu: 'بيتزا مارجريتا 160ج • كريب شاورما 110ج • وجبة كفتة 240ج', link: '' },
+        { id: 3, type: 'service', category: 'موان وصيانة', name: 'موان وأدوات صحية - أبو يوسف', phone: '01000000003', menu: 'سباكة، كهرباء، محابس، فلاتر، تشطيب سريع', link: '' },
+        { id: 4, type: 'service', category: 'بقالة وسوبر ماركت', name: 'ماركت البركة', phone: '01000000004', menu: 'ألبان، مخبوزات صباحية، خضار، توصيل مجاني فوق 200ج', link: '' },
+        { id: 5, type: 'group', category: 'توصيل ودليفري', name: 'جروب دليفري وطياري الكمبوند', phone: '', menu: 'تنسيق طلبات السوبر ماركت والصيدليات والمطاعم', link: 'https://chat.whatsapp.com/' },
+        { id: 6, type: 'group', category: 'جروبات خدمية', name: 'جروب خدمات وصيانة السكان', phone: '', menu: 'أعطال المياه والكهرباء والأمن وتوصيات الفنيين', link: 'https://chat.whatsapp.com/' }
+      ]
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let state = loadData();
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function renderChips() {
+      const box = document.getElementById('categoryChips');
+      box.innerHTML = CATEGORIES.map(cat =>
+        `<button class="chip ${activeCategory === cat ? 'active' : ''}" onclick="setCat('${cat}')">${cat}</button>`
+      ).join('');
+    }
+
+    function setCat(cat) {
+      activeCategory = cat;
+      render();
+    }
+
+    function render() {
+      renderChips();
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+      document.getElementById('alerts-area').innerHTML = (state.alerts || []).map(a =>
+        `<div class="alert-box"><strong>📢 ${a.title}:</strong> ${a.text}</div>`
+      ).join('');
+
+      const services = state.items.filter(item => {
+        if (item.type === 'group') return false;
+        const matchCat = activeCategory === 'الكل' || item.category === activeCategory;
+        const matchQ = !q || `${item.name} ${item.category} ${item.menu}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('itemsList').innerHTML = services.length ? services.map(cardHTML).join('') :
+        `<div class="card">لا توجد نتائج مطابقة للبحث.</div>`;
+
+      const groups = state.items.filter(item => item.type === 'group');
+      document.getElementById('groupsList').innerHTML = groups.length ? groups.map(cardHTML).join('') :
+        `<div class="card">لا توجد جروبات مضافة بعد.</div>`;
+    }
+
+    function cardHTML(item) {
+      const cleanPhone = (item.phone || '').replace(/\D/g, '');
+      const waPhone = cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone;
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:.82rem;color:var(--muted)">${item.phone || 'رابط مباشر'}</div>
+            </div>
+            <span class="badge">${item.category}</span>
+          </div>
+          ${item.menu ? `<div class="menu-box">${item.menu}</div>` : ''}
+          <div class="actions">
+            ${cleanPhone ? `<a class="btn btn-call" href="tel:${cleanPhone}">📞 اتصال</a>` : ''}
+            ${waPhone ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${waPhone}">💬 واتساب</a>` : ''}
+            ${item.link ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="${item.link}">🔗 فتح الرابط</a>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function addItem() {
+      const type = document.getElementById('fType').value;
+      const name = document.getElementById('fName').value.trim();
+      const category = document.getElementById('fCategory').value;
+      const phone = document.getElementById('fPhone').value.trim();
+      const link = document.getElementById('fLink').value.trim();
+      const menu = document.getElementById('fMenu').value.trim();
+      if (!name) return alert('اكتب الاسم أولاً');
+
+      if (type === 'alert') {
+        state.alerts.unshift({ id: Date.now(), title: name, text: menu || 'تنبيه جديد' });
+      } else {
+        state.items.unshift({ id: Date.now(), type, category, name, phone, link, menu });
+      }
+      saveData(state);
+      ['fName', 'fPhone', 'fLink', 'fMenu'].forEach(id => document.getElementById(id).value = '');
+      alert('تم الحفظ بنجاح');
+      render();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'compound-guide-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = JSON.parse(reader.result);
+          saveData(state);
+          render();
+          alert('تم استيراد البيانات');
+        } catch {
+          alert('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemo() {
+      if (!confirm('استعادة البيانات الافتراضية؟')) return;
+      state = structuredClone(DEFAULT_DATA);
+      saveData(state);
+      render();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    render();
+  </script>
+</body>
+</html>
